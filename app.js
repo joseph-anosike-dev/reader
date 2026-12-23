@@ -347,9 +347,43 @@ function paintRange(el) {
   el.style.setProperty('--pct', ((parseFloat(el.value) - min) / (max - min)) * 100 + '%');
 }
 
+// The sheet sliders fill like containers, so --pct goes on the box around the input.
+function paintVertical(el) {
+  paintRange(el);
+  el.parentElement.style.setProperty('--pct', el.style.getPropertyValue('--pct'));
+}
+
+// Drag anywhere on the box: movement is relative, so touching it never makes the level jump.
+function dragVertical(el) {
+  const box = el.parentElement;
+  let drag = null;
+  box.addEventListener('pointerdown', (e) => {
+    drag = { y: e.clientY, value: parseFloat(el.value), before: el.value };
+    box.setPointerCapture(e.pointerId);
+  });
+  box.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const span = parseFloat(el.max) - parseFloat(el.min);
+    const old = el.value;
+    el.value = drag.value + ((drag.y - e.clientY) / box.clientHeight) * span;
+    if (el.value !== old) el.dispatchEvent(new Event('input'));
+  });
+  const end = () => {
+    if (drag && el.value !== drag.before) el.dispatchEvent(new Event('change'));
+    drag = null;
+  };
+  box.addEventListener('pointerup', end);
+  box.addEventListener('pointercancel', end);
+}
+dragVertical(speedRange);
+dragVertical(volumeRange);
+['volume', 'speed'].forEach((n) => document.getElementById(n + 'Btn')
+  .addEventListener('click', () => openSheet(document.getElementById(n + 'Sheet'))));
+
 function showSpeed() {
   speedLabel.textContent = parseFloat(speedRange.value).toFixed(2) + 'x';
-  paintRange(speedRange);
+  document.getElementById('speedValue').textContent = speedLabel.textContent;
+  paintVertical(speedRange);
 }
 try { const sv = localStorage.getItem('reader.speed'); if (sv) speedRange.value = sv; } catch (e) {}
 showSpeed();
@@ -363,7 +397,8 @@ let volDragging = false;
 
 function showVolume() {
   volumeLabel.textContent = Math.round((volumeRange.value / volumeRange.max) * 100) + '%';
-  paintRange(volumeRange);
+  document.getElementById('volumeValue').textContent = volumeLabel.textContent;
+  paintVertical(volumeRange);
 }
 function currentVolume() { return volumeRange.value / volumeRange.max; }   // 0..1
 
@@ -384,7 +419,7 @@ volumeRange.addEventListener('input', () => {
   if (VOL) VOL.setVolume({ level: parseInt(volumeRange.value, 10) }).catch(() => {});
   else { try { localStorage.setItem('reader.volume', volumeRange.value); } catch (e) {} }
 });
-volumeRange.addEventListener('pointerdown', () => { volDragging = true; });
+volumeRange.parentElement.addEventListener('pointerdown', () => { volDragging = true; });
 ['pointerup', 'pointercancel'].forEach((evt) => window.addEventListener(evt, () => {
   if (volDragging) { volDragging = false; syncVolume(); }
 }));
