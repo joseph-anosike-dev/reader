@@ -625,3 +625,20 @@ summary:hover { color: var(--ink); }
 }
 .refresh-btn:active { transform: scale(0.97); }
 .refresh-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* volume + speed pop-ups: 78% of the screen, slider fills the extra room */
+#volumeSheet, #speedSheet { display: flex; flex-direction: column; height: 78dvh; }
+#volumeSheet > *, #speedSheet > * { flex-shrink: 0; }
+#volumeSheet .vslider, #speedSheet .vslider { flex: 1 0 120px; width: 140px; height: auto; }
+
+/* table of contents + text buttons: same look as volume, speed and refresh */
+#settingsBtn, #sectionsBtn {
+  flex-shrink: 0;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface);
+  transition: transform 0.12s var(--ease);
+}
+#settingsBtn:hover, #sectionsBtn:hover { background: var(--surface); }
+#settingsBtn:active, #sectionsBtn:active { transform: scale(0.97); }
+#settingsBtn svg, #sectionsBtn svg { color: var(--ink-soft); }
+#sectionsBtn[hidden] { display: none; }
