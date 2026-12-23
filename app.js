@@ -1002,3 +1002,6 @@ try {
 sizeRange.addEventListener('input', () => applyTextPrefs(true));
 lhRange.addEventListener('input', () => applyTextPrefs(true));
 applyTextPrefs(false);
+
+// refresh button: the app has no browser reload, so provide one
+document.getElementById('refreshBtn').addEventListener('click', () => location.reload());

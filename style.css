@@ -613,3 +613,15 @@ summary:hover { color: var(--ink); }
   #setup .sub { display: none; }
   #recentList li:nth-child(n+3) { display: none; }
 }
+
+/* add file (3/4) + refresh (1/4), same gap as the volume and speed buttons */
+.file-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
+.file-row .add-file { margin-bottom: 0; }
+.refresh-btn {
+  display: grid; place-items: center; min-width: 0; padding: 0;
+  border: 1px solid var(--line); border-radius: 18px;
+  background: var(--surface); color: var(--ink); cursor: pointer;
+  transition: transform 0.12s var(--ease);
+}
+.refresh-btn:active { transform: scale(0.97); }
+.refresh-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }

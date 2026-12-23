@@ -26,10 +26,15 @@
       <ul id="recentList"></ul>
     </section>
 
-    <button type="button" class="add-file" id="dropzone">
+    <div class="file-row">
+      <button type="button" class="add-file" id="dropzone">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       <span class="add-file-text"><strong>Add a file</strong><small>md · txt · pdf · docx · pptx</small></span>
     </button>
+      <button type="button" class="refresh-btn" id="refreshBtn" title="Refresh" aria-label="Refresh">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>
+      </button>
+    </div>
     <input type="file" id="fileInput">
 
     <textarea id="pasteText" placeholder="...or paste your note text here"></textarea>
