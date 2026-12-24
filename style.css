@@ -691,3 +691,10 @@ summary:hover { color: var(--ink); }
 #transportBar { padding-top: 22px; justify-content: flex-start; gap: 0; }
 .transport { margin-top: 22px; }
 .level-buttons { margin-top: auto; }
+
+
+/* same trim on the four buttons that open those pop-ups */
+.level-btn, #settingsBtn, #sectionsBtn { border: 3px solid var(--red); }
+@media (prefers-color-scheme: dark) {
+  .level-btn, #settingsBtn, #sectionsBtn { border-color: var(--gold); }
+}
