@@ -775,3 +775,17 @@ summary:hover { color: var(--ink); }
 #pasteText:focus { border-color: var(--line); box-shadow: none; outline: 0; }
 .add-file:focus-visible, #startBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (prefers-color-scheme: dark) { #startBtn, #startBtn:hover:not(:disabled), #startBtn:active:not(:disabled) { box-shadow: none; } }
+
+/* current sentence: no trim or glow, both themes */
+.sentence.current { box-shadow: none; }
+/* dark theme: gold highlight with black text, gold headings */
+@media (prefers-color-scheme: dark) {
+  .sentence.current, .sentence.current:hover { background: var(--gold); color: #000; }
+  .sentence.current.word-active { text-decoration-color: #000; }
+  .sentence:not(.current).heading { color: var(--gold); }
+  .sec-item.current, .sec-item.current:active { background: var(--gold); color: #000; }
+}
+
+/* file name now sits at the top of the table of contents pop-up */
+#backBtn { margin-right: auto; }
+#sectionsSheet #docTitle { flex: none; margin: 0 0 6px; text-align: left; font-size: 0.95rem; color: var(--ink-soft); white-space: normal; overflow-wrap: anywhere; }
