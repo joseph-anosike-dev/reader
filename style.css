@@ -789,3 +789,9 @@ summary:hover { color: var(--ink); }
 /* file name now sits at the top of the table of contents pop-up */
 #backBtn { margin-right: auto; }
 #sectionsSheet #docTitle { flex: none; margin: 0 0 6px; text-align: left; font-size: 0.95rem; color: var(--ink-soft); white-space: normal; overflow-wrap: anywhere; }
+
+/* light theme: red fill on the text size and line spacing sliders */
+@media (prefers-color-scheme: light) {
+  #sizeRange::-webkit-slider-runnable-track, #lhRange::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--red) var(--pct, 0%), var(--paper-dim) var(--pct, 0%)); }
+  #sizeRange::-moz-range-track, #lhRange::-moz-range-track { background: linear-gradient(to right, var(--red) var(--pct, 0%), var(--paper-dim) var(--pct, 0%)); }
+}
