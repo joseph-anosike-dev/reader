@@ -755,3 +755,23 @@ summary:hover { color: var(--ink); }
 @media (prefers-color-scheme: light) {
   .vslider-ico svg { color: #fff; filter: drop-shadow(0 0 2px rgba(0,0,0,0.6)); }
 }
+
+/* first page, dark theme only: gold buttons, black text, red trim */
+@media (prefers-color-scheme: dark) {
+  .add-file, .add-file:hover, .add-file:active,
+  #startBtn, #startBtn:hover:not(:disabled), #startBtn:active:not(:disabled) { background: var(--gold); color: #000; border: 3px solid var(--red); }
+  .add-file *, .add-file:hover * { color: #000; }
+  #startBtn:disabled { background: var(--gold); opacity: 0.45; }
+}
+@media (prefers-color-scheme: dark) {
+  .add-file .add-file-text small, .add-file .add-file-text strong { color: #000; opacity: 1; }
+  .add-file { box-shadow: none; outline: 0; }
+}
+
+/* first page: no gold or red trim in either theme */
+.add-file, .add-file:hover, .add-file:active, .add-file:focus,
+#startBtn, #startBtn:hover:not(:disabled), #startBtn:active:not(:disabled) { border: 0; outline: 0; }
+.add-file::before, .add-file::after { border: 0; }
+#pasteText:focus { border-color: var(--line); box-shadow: none; outline: 0; }
+.add-file:focus-visible, #startBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { #startBtn, #startBtn:hover:not(:disabled), #startBtn:active:not(:disabled) { box-shadow: none; } }
