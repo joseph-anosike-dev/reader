@@ -729,3 +729,12 @@ summary:hover { color: var(--ink); }
 }
 .play-btn svg { width: 138%; height: 138%; flex-shrink: 0; pointer-events: none; }
 .play-btn svg { width: min(12.6dvh, 28vw); height: min(12.6dvh, 28vw); max-width: none; }
+
+/* wider header buttons; the file name keeps the space between them */
+#backBtn, #sectionsBtn, #settingsBtn { width: clamp(46px, 14.4vw, 58px); height: 40px; flex-shrink: 0; }
+#docTitle { flex: 1; min-width: 0; margin: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#backBtn { width: clamp(92px, 28.8vw, 116px); }
+
+/* trim around the whole player bar */
+#transportBar { border: 3px solid var(--red); }
+@media (prefers-color-scheme: dark) { #transportBar { border-color: var(--gold); } }
