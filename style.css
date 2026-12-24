@@ -652,3 +652,42 @@ summary:hover { color: var(--ink); }
 .play-btn { width: clamp(48px, 7dvh, 62px); height: clamp(48px, 7dvh, 62px); flex-shrink: 0; }
 .level-buttons { margin-top: 8px; }
 .level-btn { height: clamp(38px, 5.6dvh, 48px); }
+
+/* player bar + the gap under it = exactly 25% of the screen */
+#transportBar {
+  --lift: max(2.2dvh, calc(env(safe-area-inset-bottom) + 8px));
+  height: calc(25dvh - var(--lift)); margin-bottom: var(--lift); padding-bottom: 10px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+}
+#progressWrap { padding: 12px 0 0; }
+#progressMeta { margin-top: 6px; }
+.transport .icon-btn:not(.small) { width: clamp(46px, 6.4dvh, 56px); height: clamp(46px, 6.4dvh, 56px); }
+.play-btn { width: clamp(48px, 7dvh, 62px); height: clamp(48px, 7dvh, 62px); }
+.level-buttons { margin-top: 0; }
+.level-btn { height: clamp(38px, 5.6dvh, 50px); }
+
+/* horizontal fill bars, matching the volume and speed sliders: no thumb or dot */
+#progressWrap { padding: 18px 0 0; }
+#progressMeta { margin-top: 5px; }
+#transportBar { padding-bottom: 8px; }
+#progressTrack { height: 18px; border-radius: 9px; overflow: hidden; }
+#progressFill { border-radius: 0; }
+#progressFill::after { display: none; }
+#sizeRange::-webkit-slider-runnable-track, #lhRange::-webkit-slider-runnable-track { height: 18px; border-radius: 9px; background: linear-gradient(to right, var(--gold) var(--pct, 0%), var(--paper-dim) var(--pct, 0%)); }
+#sizeRange::-moz-range-track, #lhRange::-moz-range-track { height: 18px; border-radius: 9px; background: linear-gradient(to right, var(--gold) var(--pct, 0%), var(--paper-dim) var(--pct, 0%)); }
+#sizeRange::-webkit-slider-thumb, #lhRange::-webkit-slider-thumb { width: 1px; height: 18px; margin: 0; border: 0; background: transparent; box-shadow: none; }
+#sizeRange::-moz-range-thumb, #lhRange::-moz-range-thumb { width: 1px; height: 18px; border: 0; background: transparent; box-shadow: none; }
+#sizeRange:focus-visible, #lhRange:focus-visible { outline: 2px solid var(--gold); }
+
+/* 33% player: equal space between the three rows, smaller space at the edges */
+#transportBar { height: calc(33dvh - var(--lift)); padding: clamp(10px, 2dvh, 18px) 18px; justify-content: space-between; gap: 8px; }
+#progressWrap { padding: 0; }
+#progressMeta { margin-top: 6px; line-height: 1.2; }
+.transport .icon-btn:not(.small) { width: clamp(48px, 7.4dvh, 64px); height: clamp(48px, 7.4dvh, 64px); }
+.play-btn { width: clamp(52px, 8.5dvh, 74px); height: clamp(52px, 8.5dvh, 74px); }
+.level-btn { height: clamp(40px, 7dvh, 60px); }
+
+/* nudge: 23px top edge, 22px above the play button; below it and bottom edge unchanged */
+#transportBar { padding-top: 22px; justify-content: flex-start; gap: 0; }
+.transport { margin-top: 22px; }
+.level-buttons { margin-top: auto; }
