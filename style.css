@@ -738,3 +738,20 @@ summary:hover { color: var(--ink); }
 /* trim around the whole player bar */
 #transportBar { border: 3px solid var(--red); }
 @media (prefers-color-scheme: dark) { #transportBar { border-color: var(--gold); } }
+
+/* seek, volume and speed fill in red on both themes */
+#progressFill, #volumeSlider .vslider-fill, #speedSlider .vslider-fill { background: var(--red); }
+/* light disc keeps the slider icons readable on top of the red */
+.vslider-ico svg { box-sizing: content-box; padding: 7px; border-radius: 50%; background: var(--surface); }
+
+/* dark theme keeps the original gold sliders and plain icons */
+@media (prefers-color-scheme: dark) {
+  #progressFill, #volumeSlider .vslider-fill, #speedSlider .vslider-fill { background: var(--gold); }
+  .vslider-ico svg { box-sizing: border-box; padding: 0; background: transparent; }
+}
+
+/* no disc behind the slider icons; light icon with a soft shadow on the light theme */
+.vslider-ico svg { box-sizing: border-box; padding: 0; background: transparent; }
+@media (prefers-color-scheme: light) {
+  .vslider-ico svg { color: #fff; filter: drop-shadow(0 0 2px rgba(0,0,0,0.6)); }
+}
