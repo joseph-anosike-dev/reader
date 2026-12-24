@@ -698,3 +698,34 @@ summary:hover { color: var(--ink); }
 @media (prefers-color-scheme: dark) {
   .level-btn, #settingsBtn, #sectionsBtn { border-color: var(--gold); }
 }
+
+/* trim on repeat, A-B and back; back shows the arrow only */
+#repeatBtn, #abBtn, #backBtn { border: 3px solid var(--red); border-radius: 14px; }
+#backBtn { width: 40px; height: 40px; padding: 0; gap: 0; font-size: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--surface); }
+#backBtn svg { width: 22px; height: 22px; }
+@media (prefers-color-scheme: dark) {
+  #repeatBtn, #abBtn, #backBtn { border-color: var(--gold); }
+}
+
+/* keep the trim at full strength; only the icon dims while the toggle is off */
+.icon-btn.toggle { opacity: 1; }
+.icon-btn.toggle > * { opacity: 0.5; }
+.icon-btn.toggle.on > * { opacity: 1; }
+
+/* previous + next: trimmed squares, sized between play and repeat / A-B */
+#prevBtn, #nextBtn { border: 3px solid var(--red); border-radius: 16px; background: var(--surface); }
+.transport #prevBtn, .transport #nextBtn { width: min(6.6dvh, 14.5vw); height: min(6.6dvh, 14.5vw); flex-shrink: 0; }
+.transport .play-btn { width: min(8.5dvh, 19vw); height: min(8.5dvh, 19vw); }
+.transport #repeatBtn, .transport #abBtn { width: min(46px, 11.8vw); height: min(46px, 11.8vw); flex-shrink: 0; }
+@media (prefers-color-scheme: dark) {
+  #prevBtn, #nextBtn { border-color: var(--gold); }
+}
+
+/* play / pause: just a big icon, red by day and gold by night */
+.play-btn, .play-btn:hover, .play-btn:active { background: transparent; border: 0; box-shadow: none; color: var(--red); }
+.play-btn svg { width: 92%; height: 92%; }
+@media (prefers-color-scheme: dark) {
+  .play-btn, .play-btn:hover, .play-btn:active { color: var(--gold); }
+}
+.play-btn svg { width: 138%; height: 138%; flex-shrink: 0; pointer-events: none; }
+.play-btn svg { width: min(12.6dvh, 28vw); height: min(12.6dvh, 28vw); max-width: none; }
