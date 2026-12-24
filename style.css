@@ -642,3 +642,13 @@ summary:hover { color: var(--ink); }
 #settingsBtn:active, #sectionsBtn:active { transform: scale(0.97); }
 #settingsBtn svg, #sectionsBtn svg { color: var(--ink-soft); }
 #sectionsBtn[hidden] { display: none; }
+
+/* player bar: lifted off the bottom edge, kept under 25% of the screen */
+#transportBar { margin-bottom: max(2.2dvh, calc(env(safe-area-inset-bottom) + 8px)); padding-bottom: 8px; }
+#progressWrap { padding: 10px 0 2px; }
+#progressMeta { margin-top: 5px; }
+.transport .icon-btn { width: clamp(48px, 7dvh, 56px); height: clamp(48px, 7dvh, 56px); }
+.transport .icon-btn.small { width: 46px; height: 46px; }
+.play-btn { width: clamp(48px, 7dvh, 62px); height: clamp(48px, 7dvh, 62px); flex-shrink: 0; }
+.level-buttons { margin-top: 8px; }
+.level-btn { height: clamp(38px, 5.6dvh, 48px); }
